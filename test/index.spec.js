@@ -16,6 +16,13 @@ describe("catto cards worker", () => {
 		const ctx = createExecutionContext();
 		const response = await worker.fetch(request, env, ctx);
 		await waitOnExecutionContext(ctx);
-		expect(await response.text()).toContain(expected);
+		expect(await response.text()).toContain(expected.toLowerCase());
+		expect(response.headers.get("content-type")?.toLowerCase()).toBe("image/svg+xml");
+	});
+
+	it("answers an invalid code with status 400", async () => {
+		const request = new Request("http://example.com/?code=999");
+		const response = await worker.fetch(request, env, createExecutionContext());
+		expect(response.status).toBe(400);
 	});
 });

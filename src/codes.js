@@ -20,12 +20,16 @@ const extraStatusCodesMap = {
 }
 
 const extraStatusCodes = Object.keys(extraStatusCodesMap).map((code) => Number(code))
-const pool = extraStatusCodes.concat(codes)
+
+// Cattos are missing =(
+const CATLESS = [104, 505]
+const pool = extraStatusCodes.concat(codes).filter((code) => !CATLESS.includes(code))
 
 export function getRandomStatusCode() {
 	return pool[Math.floor(Math.random() * pool.length)]
 }
 
 export function getStatusMessage(code) {
+	if (CATLESS.includes(code)) return undefined
 	return extraStatusCodesMap[code] ?? messages[code]
 }
