@@ -30,7 +30,10 @@ export default {
 			card,
 			{
 				status: serviceStatus,
-				headers: { "Content-Type": "image/svg+xml" }
+				headers: {
+					'Content-Type': 'image/svg+xml',
+					'Cache-Control': params.has('code') ? 'public, max-age=86400' : 'no-cache'
+				}
 			}
 		);
 	},
