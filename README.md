@@ -1,4 +1,4 @@
-# Catto cards
+# Catto as a service
 
 A very very useless Cloudflare Worker which puts a random HTTP status cats from [http.cat](https://http.cat/) on an SVG, this was required, because a screenshot only has one cat which is not acceptable.
 

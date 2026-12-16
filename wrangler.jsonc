@@ -4,7 +4,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "catto-cards",
+	"name": "catto-as-a-service",
 	"main": "src/index.js",
 	"compatibility_date": "2026-12-10",
 	"observability": {
