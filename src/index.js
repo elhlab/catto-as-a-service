@@ -32,6 +32,7 @@ export default {
 				status: serviceStatus,
 				headers: {
 					'Content-Type': 'image/svg+xml',
+					'X-Robots-Tag': 'noindex',
 					'Cache-Control': params.has('code') ? 'public, max-age=86400' : 'no-cache, no-store, must-revalidate, max-age=0, s-maxage=0'
 				}
 			}
